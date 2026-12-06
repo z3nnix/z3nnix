@@ -1,4 +1,4 @@
-name: Contribution Graph
+name: GitHub Metrics
 
 on:
   schedule:
@@ -13,23 +13,11 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: lowlighter/metrics@latest
+      - name: Default metrics
+        uses: lowlighter/metrics@latest
         with:
+          filename: metrics.base.svg
           token: ${{ secrets.METRICS_TOKEN }}
           user: z3nnix
-          template: classic
-          filename: contribution-graph.svg
-          base: ""
-          plugin_isocalendar: yes
-          plugin_isocalendar_duration: half-year
+          base: header, activity, community, repositories, metadata
           config_timezone: Europe/Moscow
-
-          extras_css: |
-            svg {
-              background: #ffffff !important;
-            }
-            .calendar .day[data-level="1"] { fill: #b3b3b3 !important; }
-            .calendar .day[data-level="2"] { fill: #666666 !important; }
-            .calendar .day[data-level="3"] { fill: #333333 !important; }
-            .calendar .day[data-level="4"] { fill: #000000 !important; }
-
